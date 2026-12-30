@@ -1,0 +1,13 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "../sprint4"
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "skillnest-v2"
+	}
+}
