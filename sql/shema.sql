@@ -22,9 +22,7 @@ CREATE TABLE courses (
     langue ENUM('fr', 'ar', 'en') DEFAULT 'fr' NOT NULL,
     duree_heure DECIMAL(8, 2) CHECK (duree_heure > 0) NOT NULL,
     prix DECIMAL(8, 2) NOT NULL DEFAULT 0 CHECK (prix >= 0),
-    note_cours DECIMAL(2, 1) CHECK (
-        note_cours >= 0 AND note_cours <= 5
-    ),
+    note_cours DECIMAL(2, 1) CHECK (note_cours >= 0 AND note_cours <= 5),
     nombre_inscrit INT NOT NULL DEFAULT 0 CHECK (nombre_inscrit >= 0),
     etat ENUM('publie', 'brouillon') NOT NULL DEFAULT 'brouillon',
     date_publication DATE NULL,
@@ -38,7 +36,7 @@ CREATE TABLE courses (
 
 CREATE TABLE users (
         user_id INT AUTO_INCREMENT PRIMARY KEY,
-        nom VARCHAR(100) NOT NULL,
+        nom  (100) NOT NULL,
         email VARCHAR(150) NOT NULL UNIQUE,
         password_hash VARCHAR(255) NOT NULL,
         role_user ENUM ('apprenant', 'admin') DEFAULT 'apprenant' NOT NULL,
@@ -55,4 +53,3 @@ CREATE TABLE enrollments (
         CONSTRAINT fk_enroll_cours FOREIGN KEY (cours_id) REFERENCES courses (cours_id) ON DELETE RESTRICT,
         CONSTRAINT fk_enroll_user FOREIGN KEY (user_id) REFERENCES users (user_id) ON DELETE CASCADE
     );
-
