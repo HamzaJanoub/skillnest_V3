@@ -1,28 +1,42 @@
-<?php 
+
+<?php
 
 require_once 'classes/category.php';
+require_once 'classes/course.php';
 
-$category1 = new Category(1,'devloppement web','Apprendre HTML, CSS et PHP');
+$category1 = new Category(1, 'devloppement web', 'Apprendre HTML, CSS et PHP');
 
-$category2 = new Category(2,'design','Apprendre UI et UX');
+$category2 = new Category(2, 'design', 'Apprendre UI et UX');
 
-$cours = new Courses(1,"PHP","Apprendre PHP","Hamza","debutant","fr",20,0, 4.5,10,"publie","2027-01-01",1);
-// $cours1 = new Courses()
+$cours = new Course(1, "PHP", "Apprendre PHP", "Hamza", "debutant", "fr", 20, 0, 4.5, 10, "publie", "2027-01-01", 1);
+
+echo "<h2>Test Category</h2>";
+
+echo $category1->getID() . "<br>";
+echo $category1->getName() . "<br>";
+echo $category1->getDescription() . "<br>";
+
+echo $category2->getName() . "<br>";
+
+echo "<h2>Test Course</h2>";
+
+echo $cours->getId() . "<br>";
+echo $cours->getTitle() . "<br>";
+echo $cours->getPrix() . " DH<br>";
+echo $cours->getDuree() . " heures<br>";
+echo $cours->getPrixAffiche() . "<br>";
+
+if ($cours->estGratuit()) {
+    echo "Le cours est gratuit";
+} else {
+    echo "Le cours est payant";
+}
 
 
 
-// echo $category1->name;
-// echo '<br>';
-// echo $category2->name;
 
 
-echo $category1->getDescription();
 
-var_dump($cours->estGratuit());
-
-echo "<br>";
-
-echo $cours->getPrixAffiche();
 
 
 
