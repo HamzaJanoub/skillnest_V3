@@ -1,5 +1,5 @@
-
 <?php
+declare(strict_types=1);
 
 require_once 'classes/category.php';
 require_once 'classes/course.php';
@@ -77,6 +77,21 @@ echo $admin->getName() . "<br>";
 echo $admin->getHomePage() . "<br>";
 var_dump($admin->isAdmin());
 
+// =============================================
+
+echo "<h2>Test Errors</h2>";
+
+try {
+    echo $category1->name;
+} catch (Error $e) {
+    echo $e->getMessage() . "<br>";
+}
+
+try {
+  x  $category3 = new Category('3', 'Design', null);
+} catch (TypeError $e) {
+    echo $e->getMessage() . "<br>";
+}
 
 
 
