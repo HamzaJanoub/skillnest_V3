@@ -3,6 +3,8 @@
 
 require_once 'classes/category.php';
 require_once 'classes/course.php';
+require_once 'classes/user.php';
+
 
 $category1 = new Category(1, 'devloppement web', 'Apprendre HTML, CSS et PHP');
 
@@ -32,7 +34,26 @@ if ($cours->estGratuit()) {
     echo "Le cours est payant";
 }
 
+echo "<h2>Test User</h2>";
 
+$hash = password_hash('secret', PASSWORD_DEFAULT);
+
+$user = new User(
+    1,
+    'Hamza',
+    'hamza@example.com',
+    $hash
+);
+
+echo $user->getId() . "<br>";
+echo $user->getName() . "<br>";
+echo $user->getEmail() . "<br>";
+
+var_dump($user->checkPassword('secret'));
+
+echo "<br>";
+
+var_dump($user->checkPassword('wrong'));
 
 
 
