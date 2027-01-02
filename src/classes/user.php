@@ -32,6 +32,14 @@ public function checkPassword(string $password): bool {
     return password_verify($password, $this->password_hash);
 }
 
+public function isAdmin(): bool {
+    return false;
+}
+
+public function getHomePage(): string {
+    return '/index.php';
+}
+
 }
 
 
